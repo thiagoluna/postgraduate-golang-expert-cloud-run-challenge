@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    container_name: weather-by-cep
+    env_file: .env
+    ports:
+      - "8080:8080"
+
+  test:
+    build:
+      context: .
+      target: builder
+    command: go test ./... -v -count=1
+    profiles:
+      - test
