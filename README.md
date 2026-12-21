@@ -4,7 +4,29 @@ API que recebe um CEP brasileiro, identifica a cidade pelo [ViaCEP](https://viac
 
 ## URL no Google Cloud Run
 
-> Em breve.
+https://weather-by-cep-254319067899.us-central1.run.app
+
+A API responde em `GET /weather/{cep}`. Abrir só a URL base no navegador retorna `404 page not found`.
+
+Para testar no navegador, abra:
+
+https://weather-by-cep-254319067899.us-central1.run.app/weather/01153000
+
+A resposta esperada é um JSON com as temperaturas, por exemplo:
+
+```json
+{"temp_C":27.9,"temp_F":82.22,"temp_K":300.9}
+```
+
+Os valores mudam conforme o clima atual da cidade.
+
+Via `curl`:
+
+```bash
+curl https://weather-by-cep-254319067899.us-central1.run.app/weather/01153000   # 200
+curl https://weather-by-cep-254319067899.us-central1.run.app/weather/123        # 422 invalid zipcode
+curl https://weather-by-cep-254319067899.us-central1.run.app/weather/99999999   # 404 can not find zipcode
+```
 
 ## Endpoint
 
